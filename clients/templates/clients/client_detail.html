@@ -1,10 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
+{% extends 'clients/base.html' %}
 
-</body>
-</html>
+{% block title %} Детали клиента {% endblock %}
+
+{% block content %}
+{% include 'clients/header.html' %}
+    <div class="client-info" style="margin-top: 20px">
+        <p><strong>Клиент:</strong>  {{ client_detail.last_name }} {{ client_detail.first_name }} {{ client_detail.middle_name }}</p>
+        <p> <strong>Электронная почта:</strong> {{ client_detail.email }} </p>
+    {% if client_detail.comment %}
+        <p> <strong>Комментарий:</strong> {{ client_detail.comment }} </p>
+    {% endif %}
+    </div>
+    <a href="{% 'clients:client_list' %}" style="display: inline-block; margin-top: 15px">Назад к списку</a>
+{% endblock %}
