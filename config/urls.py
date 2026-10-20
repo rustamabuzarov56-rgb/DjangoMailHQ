@@ -7,5 +7,5 @@ from django.conf.urls.static import static
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('clients/', include('clients.urls', namespace='clients')),
-    path('mailings/', include('mailings.urls', namespace='mailings'))
+    path('mailing_messages/', include('mailing_messages.urls', namespace='mailing_messages'))
 ]

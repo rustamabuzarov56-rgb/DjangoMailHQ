@@ -1,6 +1,6 @@
 from django.urls import path
 
-app_name = 'mailings'
+app_name = 'mailing_messages'
 
 urlpatterns = [
 
