@@ -4,7 +4,7 @@ from .views import ClientDetailView, ClientListView, ClientCreateView, ClientUpd
 app_name = 'clients'
 
 urlpatterns = [
-    path('detail/<int:pk>/',ClientDetailView.as_view(), name='client_detail'),
+    path('detail/<int:pk>/', ClientDetailView.as_view(), name='client_detail'),
     path('list/', ClientListView.as_view(), name='client_list'),
     path('create/', ClientCreateView.as_view(), name='client_create'),
     path('update/<int:pk>/', ClientUpdateView.as_view(), name='client_update'),
