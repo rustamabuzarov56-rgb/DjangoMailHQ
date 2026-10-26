@@ -2,7 +2,7 @@
 
 {% block content %}
 <h2>Удаление клиента</h2>
-<a>Вы действительно хотите удалить клиента {{client.first_name}} {{client.last_name}}</a>
+<a>Вы действительно хотите удалить клиента {{client.first_name}} {{client.last_name}}?</a>
 <form method="post">
   {% csrf_token %}
   <button type="submit" class="btn btn-danger">Подтвердить</button>

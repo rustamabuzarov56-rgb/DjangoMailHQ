@@ -1,0 +1,25 @@
+{% extends 'clients/base.html' %}
+
+{% block title %}Список сообщений{% endblock %}
+
+{% block content %}
+
+{% include 'clients/header.html' %}
+
+<ul style="padding-left: 0;">
+    {% for message in mailing_messages %}
+      <li class="list-group-item" style="margin-bottom: 10px; padding: 10px; border: 1px #ccc; list-style: none;">
+            <a href="{% url 'mailing_messages:message_detail' message.pk %}" style="display: block;">{{message.email_subject}}</a>
+            <a href="{% url 'mailing_messages:message_update' message.pk %}" class="text-warning" style="display: inline-block; margin-top: 5px">Редактировать</a>
+            <a href="{% url 'mailing_messages:message_delete' message.pk %}" class="text-danger" style="display: block;">Удалить сообщение</a>
+      </li>
+    {% empty %}
+         <li class="list-group-item">Сообщений пока нет.</li>
+    {% endfor %}
+</ul>
+<div style="margin-top: 20px">
+    <a href="{% url 'mailing_messages:message_create' %}" class="btn btn-primary">Создать сообщение</a>
+    <a href="{% url 'clients:client_list' %}" class="btn btn-secondary">К списку клиентов</a>
+</div>
+
+{% endblock %}

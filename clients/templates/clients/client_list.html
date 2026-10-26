@@ -9,8 +9,8 @@
     {% for client in client_list %}
     <li class="list-group-item" style="margin-bottom: 10px; padding: 10px; border: 1px #ccc; list-style: none;">
         <a href="{% url 'clients:client_detail' client.pk %}"  style="margin-bottom: 5px"> {{ client.last_name }} {{ client.first_name }}</a> ({{ client.email }})
-        <a href="{% url 'clients:client_update' client.pk %}" style="display: block; margin-bottom: 5px">Редактировать профиль</a>
-        <a href="{% url 'clients:client_delete' client.pk %}" style="display: block;">Удалить клиента</a>
+        <a href="{% url 'clients:client_update' client.pk %}" class="text-danger" style="display: block; margin-bottom: 5px">Редактировать профиль</a>
+        <a href="{% url 'clients:client_delete' client.pk %}" class="text-warning" style="display: block;">Удалить клиента</a>
     </li>
     {% empty %}
         <li class="list-group-item">Список клиентов пока пуст.</li>
