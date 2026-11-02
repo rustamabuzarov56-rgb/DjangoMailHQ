@@ -34,6 +34,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'clients',
     'mailing_messages',
+    'mailings',
 ]
 
 MIDDLEWARE = [
