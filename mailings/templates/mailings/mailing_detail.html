@@ -1,0 +1,17 @@
+{% extends 'clients/base.html' %}
+
+{% block title %}Детали рассылки{% endblock %}
+
+{% block content %}
+{% include 'clients/header.html' %}
+<div class="mailing-info" style="margin-top: 20px">
+    <h2>Получатель рассылки: {{mailing.recipients.all|join:","}} </h2>
+    <p>Сообщение: {{mailing.message.email_body|linebreaks}}</p>
+    <p>Начало рассылки: {{mailing.start_time}}</p>
+    <p>Конец рассылки: {{mailing.end_time}}</p>
+    <p>Статус: {{mailing.status}}</p>
+</div>
+    <a href="{% url 'mailings:mailing_update' mailing.pk %}" style="display: block; margin-bottom: 5px ">Редактировать рассылку</a>
+    <a href="{% url 'mailings:mailing_delete' mailing.pk %}" style="display: block">Удалить рассылку</a>
+    <a href="{% url 'mailings:mailing_list' %}" style="display: inline-block; margin-top: 5px">Назад к списку</a>
+{% endblock %}

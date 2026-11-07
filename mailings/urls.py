@@ -8,5 +8,5 @@ urlpatterns = [
     path('list/', MailingListView.as_view(), name='mailing_list'),
     path('create/', MailingCreateView.as_view(), name='mailing_create'),
     path('update/<int:pk>/', MailingUpdateView.as_view(), name='mailing_update'),
-    path('delete/<int:pk>/', MailingDeleteView.as_view(), name='confirm_delete'),
+    path('delete/<int:pk>/', MailingDeleteView.as_view(), name='mailing_delete'),
 ]

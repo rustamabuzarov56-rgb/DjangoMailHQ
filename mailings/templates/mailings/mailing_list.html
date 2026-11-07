@@ -1,0 +1,26 @@
+{% extends "clients/base.html" %}
+
+{% block title %}Список рассылок{% endblock %}
+
+{% block content %}
+{% include "clients/header.html" %}
+<h2>Список рассылок</h2>
+<ul style="padding-left: 0;">
+    {% for mailing in mailings %}
+        <li class="list-group-item" style="margin-bottom: 10px; padding: 10px; border: 1px solid #ccc; list-style: none;">
+            <p><strong>Тема рассылки: </strong>
+            <a href="{% url 'mailings:mailing_detail' mailing.pk %}">{{ mailing.message.email_subject }}</a></p>
+            <p><strong>Начало рассылки:</strong> {{ mailing.start_time }}</p>
+            <p><strong>Конец рассылки:</strong> {{ mailing.end_time }}</p>
+            <p><strong>Статус:</strong> {{ mailing.status }}</p>
+            <strong>Получателей: {{ mailing.recipients.all.count }}</strong>
+        </li>
+    {% empty %}
+        <li class="list-group-item">У вас пока нет созданных рассылок</li>
+    {% endfor %}
+</ul>
+<div class="margin-top: 20px">
+    <a href="{% url 'mailings:mailing_create' %}" style="display: block; margin-bottom: 5px ">Добавить рассылку</a>
+    <a href="{% url 'clients:client_list' %}" style="display: inline-block; margin-top: 5px">K списку клиентов</a>
+</div>
+{% endblock %}
