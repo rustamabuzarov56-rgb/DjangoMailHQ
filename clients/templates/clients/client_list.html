@@ -3,8 +3,6 @@
 {% block title %}Спиоск клиентов{% endblock %}
 
 {% block content %}
-{% include 'clients/header.html' %}
-
 <h2>Список клиентов</h2>
     {% for client in client_list %}
     <li class="list-group-item" style="margin-bottom: 10px; padding: 10px; border: 1px #ccc; list-style: none;">

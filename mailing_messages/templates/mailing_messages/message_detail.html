@@ -3,8 +3,6 @@
 {% block title %}Детали сообщения{% endblock %}
 
 {% block content %}
-
-{% include 'clients/header.html' %}
 <div class="message-info" style="margin-top: 20px">
         <h2>Тема сообщения: {{mailing_message.email_subject}}</h2>
         <p>Сообщение: {{mailing_message.email_body|linebreaks}} </p>

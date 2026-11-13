@@ -3,7 +3,6 @@
 {% block title %}Детали рассылки{% endblock %}
 
 {% block content %}
-{% include 'clients/header.html' %}
 <div class="mailing-info" style="margin-top: 20px">
     <h2>Получатель рассылки: {{mailing.recipients.all|join:","}} </h2>
     <p>Сообщение: {{mailing.message.email_body|linebreaks}}</p>

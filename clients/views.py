@@ -1,9 +1,25 @@
+from datetime import timezone
+
 from django.shortcuts import render
-from django.views.generic import ListView,DetailView, View
+from django.utils import timezone
+from django.views.generic import ListView, DetailView, View, TemplateView
 from django.views.generic.edit import CreateView, UpdateView, DeleteView
 from django.urls import reverse_lazy
 from .models import Client
+from mailings.models import Mailing
 from .forms import ClientForm
+
+class HomeView(TemplateView):
+    template_name = 'clients/home.html'
+    def get_context_data(self, **kwargs):
+        current_time = timezone.now()
+        context = super().get_context_data(**kwargs)
+        context['total_mailings'] = Mailing.objects.count()
+        context['active_mailings'] = Mailing.objects.filter(status='Запущена',
+                                                            start_time__lte=current_time,
+                                                            end_time__gte=current_time).count()
+        context['unique_clients'] = Client.objects.count()
+        return context
 
 class ClientDetailView(DetailView):
     model = Client

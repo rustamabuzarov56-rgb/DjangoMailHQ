@@ -3,7 +3,6 @@
 {% block title %} Детали клиента {% endblock %}
 
 {% block content %}
-{% include 'clients/header.html' %}
     <div class="client-info" style="margin-top: 20px">
         <p><strong>Клиент:</strong>  {{ client_detail.last_name }} {{ client_detail.first_name }} {{ client_detail.middle_name }}</p>
         <p> <strong>Электронная почта:</strong> {{ client_detail.email }} </p>
