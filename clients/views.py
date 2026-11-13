@@ -15,7 +15,7 @@ class HomeView(TemplateView):
         current_time = timezone.now()
         context = super().get_context_data(**kwargs)
         context['total_mailings'] = Mailing.objects.count()
-        context['active_mailings'] = Mailing.objects.filter(status='Запущена',
+        context['active_mailings'] = Mailing.objects.filter(status='Запущена.',
                                                             start_time__lte=current_time,
                                                             end_time__gte=current_time).count()
         context['unique_clients'] = Client.objects.count()
