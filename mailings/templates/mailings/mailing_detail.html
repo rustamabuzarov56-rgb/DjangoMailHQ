@@ -10,6 +10,12 @@
     <p>Начало рассылки: {{mailing.start_time}}</p>
     <p>Конец рассылки: {{mailing.end_time}}</p>
     <p>Статус: {{mailing.status}}</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" style="background-color: #28a745; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer;">
+            Отправить рассылку прямо сейчас
+        </button>
+    </form>
 </div>
     <a href="{% url 'mailings:mailing_update' mailing.pk %}" style="display: block; margin-bottom: 5px ">Редактировать рассылку</a>
     <a href="{% url 'mailings:mailing_delete' mailing.pk %}" style="display: block">Удалить рассылку</a>

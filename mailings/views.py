@@ -1,9 +1,16 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
+from django.contrib import messages
+from django.utils import timezone
+from django.conf import settings
 from django.urls import reverse_lazy
+from django.core.mail import send_mail
 from django.views.generic.edit import CreateView, UpdateView, DeleteView
 from django.views.generic import DetailView, ListView
+
+
 from .forms import MailingForm
-from .models import Mailing
+from .models import Mailing, MailingLog
+
 
 class MailingListView(ListView):
     model = Mailing
@@ -19,6 +26,34 @@ class MailingDetailView(DetailView):
         obj = super().get_object(queryset)
         obj.update_status()
         return obj
+
+    def post(self, request, *args, **kwargs):
+        mailing = self.get_object()
+        current_time = timezone.now()
+        email_subject = mailing.message.email_subject
+        email_body = mailing.message.email_body
+        recipients = mailing.recipients.all()
+
+        if current_time < mailing.start_time or mailing.end_time < current_time:
+            messages.error(request, 'Время рассылки еще не наступило!')
+            return redirect('mailings:mailing_detail', pk=mailing.pk)
+
+        for recipient in recipients:
+            try:
+                send_mail(email_subject, email_body, settings.DEFAULT_FROM_EMAIL, [recipient.email])
+                MailingLog.objects.create(mailing=mailing,
+                                          attempt_time=current_time,
+                                          status='Успешно.',
+                                          server_response='Письмо успешно отправлено.')
+            except Exception as e:
+                MailingLog.objects.create(mailing=mailing,
+                                          attempt_time=current_time,
+                                          status='Не успешно.',
+                                          server_response=f'Произошла ошибка: {e}.')
+        messages.success(request, 'Рассылка успешно выполнена!')
+        return redirect('mailings:mailing_detail', pk=mailing.pk)
+
+
 
 class MailingCreateView(CreateView):
     model = Mailing

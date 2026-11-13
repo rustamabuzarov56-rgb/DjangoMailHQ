@@ -1,4 +1,6 @@
 from django import forms
+from django.core.exceptions import ValidationError
+from django.utils import timezone
 from django.utils.functional import empty
 
 from .models import Mailing
@@ -29,3 +31,15 @@ class MailingForm(forms.ModelForm):
         self.fields['recipients'].widget.attrs.update({
             'class':'form-control'
         })
+
+    def clean(self):
+        current_time = timezone.now()
+        cleaned_data = super().clean()
+        start_time = cleaned_data.get('start_time')
+        end_time = cleaned_data.get('end_time')
+
+        if start_time and start_time < current_time:
+            raise ValidationError ('Дата начала не может быть в прошлом')
+        elif start_time and end_time and end_time <= start_time :
+            raise ValidationError ('Дата окончания должна быть позже даты начала')
+        return cleaned_data
