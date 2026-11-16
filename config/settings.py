@@ -2,7 +2,8 @@ from pathlib import Path
 import os
 
 from django.conf.global_settings import EMAIL_BACKEND, EMAIL_HOST, EMAIL_PORT, EMAIL_USE_TLS, EMAIL_USE_SSL, \
-    EMAIL_HOST_USER, EMAIL_HOST_PASSWORD, DEFAULT_FROM_EMAIL
+    EMAIL_HOST_USER, EMAIL_HOST_PASSWORD, DEFAULT_FROM_EMAIL, AUTH_USER_MODEL, LOGIN_REDIRECT_URL, LOGIN_URL, \
+    LOGOUT_REDIRECT_URL
 from dotenv import load_dotenv
 
 load_dotenv(override=True)
@@ -37,6 +38,7 @@ INSTALLED_APPS = [
     'clients',
     'mailing_messages',
     'mailings',
+    'users',
 ]
 
 MIDDLEWARE = [
@@ -123,6 +125,8 @@ STATICFILES_DIRS = [
     BASE_DIR/'static/'
 ]
 
+AUTH_USER_MODEL = 'users.CustomUser'
+
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
@@ -137,3 +141,7 @@ DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
 MEDIA_URL = 'media/'
 MEDIA_ROOT = os.path.join(BASE_DIR/'media/')
+
+LOGIN_REDIRECT_URL = 'home'
+LOGOUT_REDIRECT_URL = 'home'
+LOGIN_URL = 'users:login'
