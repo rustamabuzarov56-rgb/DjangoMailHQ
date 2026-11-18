@@ -8,6 +8,15 @@
 </head>
 <body>
     {% include 'clients/header.html' %}
+    {% if user.is_authenticated %}
+    <form method="post" action="{% url 'users:logout' %}" style="display: inline;">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-outline-danger btn-sm ms-3">Выйти</button>
+    </form>
+    {% else %}
+    <p><a href="{% url 'users:login' %}" class="btn btn-outline-primary btn-sm ms-3">Вход</a></p>
+    <p><a href="{% url 'users:register' %}" class="btn btn-primary btn-sm ms-3">Регистрация</a></p>
+    {% endif %}
     <main class="container mt-4">
         {% if messages %}
             {% for message in messages %}

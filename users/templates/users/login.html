@@ -6,7 +6,7 @@
 <form method="post">
     {% csrf_token %}
     {{ form.as_p }}
-    <button type="submit">Войти</button>
+    <button type="submit" class="btn btn-outline-primary btn-sm mt-2">Войти</button>
     <a href="{% url 'users:password_reset' %}">Забыли пароль?</a>
 </form>
 {% endblock %}
