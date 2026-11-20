@@ -2,6 +2,8 @@ from django import forms
 from django.core.exceptions import ValidationError
 from django.utils import timezone
 from django.utils.functional import empty
+from mailing_messages.models import Message
+from clients.models import Client
 
 from .models import Mailing
 
@@ -11,7 +13,13 @@ class MailingForm(forms.ModelForm):
         fields = ['start_time', 'end_time', 'message', 'recipients']
 
     def __init__(self, *args, **kwargs):
+        user = kwargs.pop('user', None)
+
         super().__init__(*args, **kwargs)
+        if user:
+            self.fields['message'].queryset = Message.objects.filter(owner=user)
+            self.fields['recipients'].queryset = Client.objects.filter(owner=user)
+
         self.fields['start_time'].widget=forms.DateTimeInput(
             format='%Y-%m-%dT%H:%m',
             attrs={

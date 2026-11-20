@@ -1,5 +1,6 @@
 from django.db import models
 from django.utils import timezone
+from django.conf import settings
 from clients.models import Client
 from mailing_messages.models import Message
 
@@ -9,6 +10,7 @@ class Mailing(models.Model):
     status = models.CharField(max_length=20, default='Создана.', verbose_name='Статус')
     message = models.ForeignKey(Message, on_delete=models.CASCADE, verbose_name='Сообщение')
     recipients = models.ManyToManyField(Client, verbose_name='Получатели рассылки')
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, blank=True, null=True)
 
     def update_status(self):
         old_status = self.status
