@@ -11,15 +11,17 @@ from .forms import MailingForm
 from .models import Mailing, MailingLog
 from .mixins import OwnerMixin
 
-class MailingListView(LoginRequiredMixin, OwnerMixin, ListView):
+class MailingListView(LoginRequiredMixin, PermissionRequiredMixin, OwnerMixin, ListView):
     model = Mailing
     template_name = 'mailings/mailing_list.html'
     context_object_name = 'mailings'
+    permission_required = 'mailings.view_mailing'
 
-class MailingDetailView(LoginRequiredMixin, OwnerMixin, DetailView):
+class MailingDetailView(LoginRequiredMixin, PermissionRequiredMixin, OwnerMixin, DetailView):
     model = Mailing
     template_name = 'mailings/mailing_detail.html'
     context_object_name = 'mailing'
+    permission_required = 'mailings.view_mailing'
 
     def get_object(self, queryset=None):
         obj = super().get_object(queryset)
@@ -54,11 +56,12 @@ class MailingDetailView(LoginRequiredMixin, OwnerMixin, DetailView):
 
 
 
-class MailingCreateView(LoginRequiredMixin, CreateView):
+class MailingCreateView(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
     model = Mailing
     form_class = MailingForm
     template_name = 'mailings/mailing_form.html'
     success_url = reverse_lazy('mailings:mailing_list')
+    permission_required = 'mailings.add_mailing'
 
     def form_valid(self, form):
         form.instance.owner = self.request.user
@@ -69,18 +72,20 @@ class MailingCreateView(LoginRequiredMixin, CreateView):
         kwargs['user'] = self.request.user
         return kwargs
 
-class MailingUpdateView(LoginRequiredMixin, OwnerMixin, UpdateView):
+class MailingUpdateView(LoginRequiredMixin, PermissionRequiredMixin, OwnerMixin, UpdateView):
     model = Mailing
     form_class = MailingForm
     template_name = 'mailings/mailing_form.html'
     success_url = reverse_lazy('mailings:mailing_list')
+    permission_required = 'mailings.change_mailing'
 
     def get_form_kwargs(self):
         kwargs = super().get_form_kwargs()
         kwargs['user'] = self.request.user
         return kwargs
 
-class MailingDeleteView(LoginRequiredMixin, OwnerMixin, DeleteView):
+class MailingDeleteView(LoginRequiredMixin, PermissionRequiredMixin, OwnerMixin, DeleteView):
     model = Mailing
     template_name = 'mailings/mailing_confirm_delete.html'
     success_url = reverse_lazy('mailings:mailing_list')
+    permission_required = 'mailings.delete_mailing'

@@ -32,6 +32,8 @@ class Mailing(models.Model):
         verbose_name_plural = 'Рассылки.'
         ordering = ['start_time',]
 
+        permissions = [('can_view_statistics', 'Просмотр статистики по своим рассылкам')]
+
 class MailingLog(models.Model):
     mailing = models.ForeignKey(Mailing, on_delete=models.CASCADE, verbose_name='Рассылка')
     attempt_time = models.DateTimeField(auto_now_add=True, verbose_name='Дата и время попытки')

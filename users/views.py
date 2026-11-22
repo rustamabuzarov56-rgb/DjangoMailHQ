@@ -1,4 +1,5 @@
 from django.views.generic.edit import CreateView
+from django.contrib.auth.models import Group
 from django.shortcuts import get_object_or_404, redirect
 from django.core.mail import send_mail
 from django.urls import reverse_lazy, reverse
@@ -14,6 +15,8 @@ class RegisterView(CreateView):
 
     def form_valid(self, form):
         user = form.save()
+        user_group, __ = Group.objects.get_or_create(name='Users')
+        user.groups.add(user_group)
         user.is_active = False
         random_key = secrets.token_hex(16)
         user.token = random_key

@@ -21,33 +21,38 @@ class HomeView(TemplateView):
         context['unique_clients'] = Client.objects.count()
         return context
 
-class ClientDetailView(LoginRequiredMixin, OwnerMixin, DetailView):
+class ClientDetailView(LoginRequiredMixin, PermissionRequiredMixin, OwnerMixin, DetailView):
     model = Client
     template_name = 'clients/client_detail.html'
     context_object_name = 'client_detail'
+    permission_required = 'clients.view_client'
 
-class ClientListView(LoginRequiredMixin, OwnerMixin, ListView):
+class ClientListView(LoginRequiredMixin, PermissionRequiredMixin, OwnerMixin, ListView):
     model = Client
     template_name = 'clients/client_list.html'
     context_object_name = 'client_list'
+    permission_required = 'clients.view_client'
 
-class ClientCreateView(LoginRequiredMixin, CreateView):
+class ClientCreateView(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
     model = Client
     form_class = ClientForm
     template_name = 'clients/client_form.html'
     success_url = reverse_lazy('clients:client_list')
+    permission_required = 'clients.add_client'
 
     def form_valid(self, form):
         form.instance.owner = self.request.user
         return super().form_valid(form)
 
-class ClientUpdateView(LoginRequiredMixin, OwnerMixin, UpdateView):
+class ClientUpdateView(LoginRequiredMixin, PermissionRequiredMixin, OwnerMixin, UpdateView):
     model = Client
     form_class = ClientForm
     template_name = 'clients/client_form.html'
     success_url = reverse_lazy('clients:client_list')
+    permission_required = 'clients.change_client'
 
-class ClientDeleteView(LoginRequiredMixin, OwnerMixin, DeleteView):
+class ClientDeleteView(LoginRequiredMixin, PermissionRequiredMixin, OwnerMixin, DeleteView):
     model = Client
     template_name = 'clients/client_confirm_delete.html'
     success_url = reverse_lazy('clients:client_list')
+    permission_required = 'clients.delete_clients'
