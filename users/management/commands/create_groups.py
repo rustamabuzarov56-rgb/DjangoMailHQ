@@ -11,3 +11,9 @@ class Command(BaseCommand):
         permissions = Permission.objects.filter(codename__in=codename)
         group.permissions.set(permissions)
         self.stdout.write(self.style.SUCCESS('Группа Users успешно создана'))
+
+        group, created = Group.objects.get_or_create(name='Managers')
+        codename = ['view_client', 'view_message', 'view_mailing','view_customuser', 'can_disable_mailing', 'can_block_user']
+        permissions = Permission.objects.filter(codename__in=codename)
+        group.permissions.set(permissions)
+        self.stdout.write(self.style.SUCCESS('Группа Managers успешно создана'))

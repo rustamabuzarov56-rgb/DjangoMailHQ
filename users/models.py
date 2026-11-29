@@ -14,6 +14,8 @@ class CustomUser(AbstractUser):
         verbose_name = 'Пользователь'
         verbose_name_plural = 'Пользователи'
 
+        permissions = [('can_block_user', 'Может блокировать пользователей'),]
+
     def __str__(self):
         return self.email
 

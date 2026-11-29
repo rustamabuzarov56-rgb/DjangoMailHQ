@@ -32,7 +32,8 @@ class Mailing(models.Model):
         verbose_name_plural = 'Рассылки.'
         ordering = ['start_time',]
 
-        permissions = [('can_view_statistics', 'Просмотр статистики по своим рассылкам')]
+        permissions = [('can_view_statistics', 'Просмотр статистики по своим рассылкам'),
+                       ('can_disable_mailing', 'Может отключать рассылки')]
 
 class MailingLog(models.Model):
     mailing = models.ForeignKey(Mailing, on_delete=models.CASCADE, verbose_name='Рассылка')

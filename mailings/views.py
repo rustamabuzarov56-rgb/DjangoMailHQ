@@ -1,9 +1,10 @@
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
-from django.shortcuts import redirect
+from django.contrib.auth.decorators import permission_required
+from django.shortcuts import redirect, get_object_or_404
 from django.contrib import messages
 from django.utils import timezone
 from django.conf import settings
-from django.urls import reverse_lazy
+from django.urls import reverse_lazy, reverse
 from django.core.mail import send_mail
 from django.views.generic.edit import CreateView, UpdateView, DeleteView
 from django.views.generic import DetailView, ListView
@@ -89,3 +90,10 @@ class MailingDeleteView(LoginRequiredMixin, PermissionRequiredMixin, OwnerMixin,
     template_name = 'mailings/mailing_confirm_delete.html'
     success_url = reverse_lazy('mailings:mailing_list')
     permission_required = 'mailings.delete_mailing'
+
+@permission_required('mailings.can_disable_mailing')
+def disable_mailing(request, pk):
+    mailing = get_object_or_404(Mailing, pk=pk)
+    mailing.status = 'Завершена.'
+    mailing.save()
+    return redirect(reverse('mailings:mailing_detail', args=[pk]))

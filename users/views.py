@@ -1,5 +1,8 @@
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.views.generic.edit import CreateView
+from django.views.generic import ListView
 from django.contrib.auth.models import Group
+from django.contrib.auth.decorators import permission_required
 from django.shortcuts import get_object_or_404, redirect
 from django.core.mail import send_mail
 from django.urls import reverse_lazy, reverse
@@ -35,3 +38,17 @@ def email_verification(request, token):
     user.token = None
     user.save()
     return redirect(reverse('users:login'))
+
+class UsersListView(LoginRequiredMixin, PermissionRequiredMixin ,ListView):
+    model = CustomUser
+    template_name = 'users/user_list.html'
+    context_object_name = 'users'
+    permission_required = 'users.view_customuser'
+
+@permission_required('users.can_block_user')
+def toggle_user_block(request, pk):
+    user = get_object_or_404(CustomUser, pk=pk)
+    if not user.is_superuser and user != request.user:
+        user.is_active = not user.is_active
+        user.save()
+    return redirect(reverse('users:user_list'))

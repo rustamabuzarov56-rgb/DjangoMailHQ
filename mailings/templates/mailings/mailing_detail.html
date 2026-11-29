@@ -15,6 +15,14 @@
             Отправить рассылку прямо сейчас
         </button>
     </form>
+    {% if perms.mailings.can_disable_mailing and mailing.status != 'Завершена' %}
+    <form method="post" action="{% url 'mailings:disable_mailing' mailing.pk %}" class="d-inline" >
+        {% csrf_token %}
+        <button type="submit" class="btn btn-warning btn-sm mt-2">
+            Отключить рассылку
+        </button>
+    </form>
+    {% endif %}
 </div>
     <a href="{% url 'mailings:mailing_update' mailing.pk %}" style="display: block; margin-bottom: 5px ">Редактировать рассылку</a>
     <a href="{% url 'mailings:mailing_delete' mailing.pk %}" style="display: block">Удалить рассылку</a>
