@@ -7,7 +7,7 @@ from django.conf import settings
 from django.urls import reverse_lazy, reverse
 from django.core.mail import send_mail
 from django.views.generic.edit import CreateView, UpdateView, DeleteView
-from django.views.generic import DetailView, ListView
+from django.views.generic import DetailView, ListView, TemplateView
 from .forms import MailingForm
 from .models import Mailing, MailingLog
 from .mixins import OwnerMixin
@@ -97,3 +97,16 @@ def disable_mailing(request, pk):
     mailing.status = 'Завершена.'
     mailing.save()
     return redirect(reverse('mailings:mailing_detail', args=[pk]))
+
+class MailingStatisticsView(LoginRequiredMixin, PermissionRequiredMixin, TemplateView):
+    template_name = 'mailings/statistics.html'
+    permission_required = 'mailings.can_view_statistics'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        user = self.request.user
+        context['total_mailings'] = Mailing.objects.filter(owner=user).count()
+        context['successful_attempts'] = MailingLog.objects.filter(mailing__owner=user, status='Успешно.').count()
+        context['failed_attempts'] = MailingLog.objects.filter(mailing__owner=user, status='Не успешно.').count()
+        context['logs'] = MailingLog.objects.filter(mailing__owner=user).order_by('-attempt_time')
+        return context

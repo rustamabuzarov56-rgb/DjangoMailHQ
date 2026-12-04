@@ -40,3 +40,12 @@ class MailingLog(models.Model):
     attempt_time = models.DateTimeField(auto_now_add=True, verbose_name='Дата и время попытки')
     status = models.CharField(max_length=50, default='Не успешно.',verbose_name='Статус')
     server_response = models.TextField(verbose_name='Ответ почтового сервера')
+
+    def __str__(self):
+        return f'Попытка {self.mailing} — {self.status} ({self.attempt_time})'
+
+
+    class Meta:
+        verbose_name = 'Попытка рассылки'
+        verbose_name_plural = 'Попытки рассылки'
+        ordering = ['-attempt_time']

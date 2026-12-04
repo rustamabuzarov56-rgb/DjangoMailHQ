@@ -1,7 +1,6 @@
 from django import forms
 from django.core.exceptions import ValidationError
 from django.utils import timezone
-from django.utils.functional import empty
 from mailing_messages.models import Message
 from clients.models import Client
 

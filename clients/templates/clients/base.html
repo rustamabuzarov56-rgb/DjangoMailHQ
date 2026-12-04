@@ -58,7 +58,11 @@
                     <a class="nav-link" href="{% url 'users:user_list' %}">Пользователи</a>
                 </li>
                 {% endif %}
-
+                {% if perms.mailings.can_view_statistics %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'mailings:statistics' %}">Моя статистика</a>
+                </li>
+                {% endif %}
             </ul>
         </div>
     </nav>
