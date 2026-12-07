@@ -145,3 +145,8 @@ MEDIA_ROOT = os.path.join(BASE_DIR/'media/')
 LOGIN_REDIRECT_URL = 'home'
 LOGOUT_REDIRECT_URL = 'home'
 LOGIN_URL = 'users:login'
+
+CACHES = {'default':{
+    'BACKEND': 'django.core.cache.backends.redis.RedisCache',
+    'LOCATION': os.getenv('LOCATION'),
+}}

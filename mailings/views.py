@@ -11,12 +11,17 @@ from django.views.generic import DetailView, ListView, TemplateView
 from .forms import MailingForm
 from .models import Mailing, MailingLog
 from .mixins import OwnerMixin
+from django.core.cache import cache
+from .services import get_mailings_from_cache
 
-class MailingListView(LoginRequiredMixin, PermissionRequiredMixin, OwnerMixin, ListView):
+class MailingListView(LoginRequiredMixin, PermissionRequiredMixin, ListView):
     model = Mailing
     template_name = 'mailings/mailing_list.html'
     context_object_name = 'mailings'
     permission_required = 'mailings.view_mailing'
+
+    def get_queryset(self):
+        return get_mailings_from_cache(self.request.user)
 
 class MailingDetailView(LoginRequiredMixin, PermissionRequiredMixin, OwnerMixin, DetailView):
     model = Mailing
@@ -66,6 +71,7 @@ class MailingCreateView(LoginRequiredMixin, PermissionRequiredMixin, CreateView)
 
     def form_valid(self, form):
         form.instance.owner = self.request.user
+        cache.delete(f'mailings_list_{self.request.user.id}')
         return super().form_valid(form)
 
     def get_form_kwargs(self):

@@ -1,14 +1,17 @@
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from datetime import timezone
 from django.utils import timezone
-from django.views.generic import ListView, DetailView, View, TemplateView
+from django.views.generic import ListView, DetailView, TemplateView
 from django.views.generic.edit import CreateView, UpdateView, DeleteView
+from django.views.decorators.cache import cache_page
+from django.utils.decorators import method_decorator
 from django.urls import reverse_lazy
 from .models import Client
 from mailings.models import Mailing
 from .forms import ClientForm
 from .mixins import OwnerMixin
 
+@method_decorator(cache_page(60*5), name='dispatch')
 class HomeView(TemplateView):
     template_name = 'clients/home.html'
     def get_context_data(self, **kwargs):
