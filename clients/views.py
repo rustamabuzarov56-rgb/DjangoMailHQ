@@ -58,4 +58,4 @@ class ClientDeleteView(LoginRequiredMixin, PermissionRequiredMixin, OwnerMixin, 
     model = Client
     template_name = 'clients/client_confirm_delete.html'
     success_url = reverse_lazy('clients:client_list')
-    permission_required = 'clients.delete_clients'
+    permission_required = 'clients.delete_client'
