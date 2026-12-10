@@ -1,0 +1,16 @@
+{% extends 'clients/base.html' %}
+
+{% block title %} Детали клиента {% endblock %}
+
+{% block content %}
+    <div class="client-info" style="margin-top: 20px">
+        <p><strong>Клиент:</strong>  {{ client_detail.last_name }} {{ client_detail.first_name }} {{ client_detail.middle_name }}</p>
+        <p> <strong>Электронная почта:</strong> {{ client_detail.email }} </p>
+    {% if client_detail.comment %}
+        <p> <strong>Комментарий:</strong> {{ client_detail.comment }} </p>
+    {% endif %}
+    </div>
+    <a href="{% url 'clients:client_update' object.pk %}" style="display: block; margin-bottom: 5px">Редактировать профиль</a>
+    <a href="{% url 'clients:client_delete' object.pk %}" style="display: block;">Удалить клиента</a>
+    <a href="{% url 'clients:client_list' %}" style="display: inline-block; margin-top: 5px">Назад к списку</a>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'clients/base.html' %}
+
+{% block title %}Детали рассылки{% endblock %}
+
+{% block content %}
+<div class="mailing-info" style="margin-top: 20px">
+    <h2>Получатель рассылки: {{mailing.recipients.all|join:","}} </h2>
+    <p>Сообщение: {{mailing.message.email_body|linebreaks}}</p>
+    <p>Начало рассылки: {{mailing.start_time}}</p>
+    <p>Конец рассылки: {{mailing.end_time}}</p>
+    <p>Статус: {{mailing.status}}</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" style="background-color: #28a745; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer;">
+            Отправить рассылку прямо сейчас
+        </button>
+    </form>
+    {% if perms.mailings.can_disable_mailing and mailing.status != 'Завершена' %}
+    <form method="post" action="{% url 'mailings:disable_mailing' mailing.pk %}" class="d-inline" >
+        {% csrf_token %}
+        <button type="submit" class="btn btn-warning btn-sm mt-2">
+            Отключить рассылку
+        </button>
+    </form>
+    {% endif %}
+</div>
+    <a href="{% url 'mailings:mailing_update' mailing.pk %}" style="display: block; margin-bottom: 5px ">Редактировать рассылку</a>
+    <a href="{% url 'mailings:mailing_delete' mailing.pk %}" style="display: block">Удалить рассылку</a>
+    <a href="{% url 'mailings:mailing_list' %}" style="display: inline-block; margin-top: 5px">Назад к списку</a>
+{% endblock %}

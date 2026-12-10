@@ -1,0 +1,14 @@
+{% extends 'clients/base.html' %}
+
+{% block title %}Детали сообщения{% endblock %}
+
+{% block content %}
+<div class="message-info" style="margin-top: 20px">
+        <h2>Тема сообщения: {{mailing_message.email_subject}}</h2>
+        <p>Сообщение: {{mailing_message.email_body|linebreaks}} </p>
+</div>
+    <a href="{% url 'mailing_messages:message_update' mailing_message.pk %}" style="display: block; margin-bottom: 5px">Редактировать сообщение</a>
+    <a href="{% url 'mailing_messages:message_delete' mailing_message.pk %}" style="display: block;">Удалить сообщение</a>
+    <a href="{% url 'mailing_messages:message_list' %}" style="display: inline-block; margin-top: 5px">Назад к списку</a>
+
+{% endblock %}
